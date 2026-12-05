@@ -82,6 +82,40 @@ describe('transcribe', () => {
     expect(logged.join('\n')).not.toContain('k-test');
   });
 
+  it('when the first model is failing on Google\'s side, the second one is tried, so the person still gets their words', async () => {
+    const l = await listener((body) => (body && l2.seen.length === 1 ? { status: 503, json: { error: { status: 'UNAVAILABLE', message: 'The model is overloaded.' } } } : said('copper wire')));
+    const l2 = l;
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      expect(await transcribe(new Uint8Array([1]), 'audio/webm', l.env)).toBe('copper wire');
+    } finally { spy.mockRestore(); }
+    expect(l.seen.map((x) => x.url)).toEqual(['/v1beta/models/gemini-flash-latest:generateContent', '/v1beta/models/gemini-2.5-flash:generateContent']);
+  });
+
+  it('a model that does not exist (404) also falls back; a refused key does not (it would fail the same way)', async () => {
+    const missing = await listener(() => (missing.seen.length === 1 ? { status: 404, json: { error: { status: 'NOT_FOUND', message: 'model not found' } } } : said('hello')));
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      expect(await transcribe(new Uint8Array([1]), 'audio/webm', missing.env)).toBe('hello');
+      await new Promise<void>((ok) => server!.close(() => ok())); server = undefined;
+      const refused = await listener(() => ({ status: 403, json: { error: { status: 'PERMISSION_DENIED', message: 'API key not valid.' } } }));
+      await expect(transcribe(new Uint8Array([1]), 'audio/webm', refused.env)).rejects.toThrow(/isn't set up right/);
+      expect(refused.seen).toHaveLength(1);
+    } finally { spy.mockRestore(); }
+  });
+
+  it('when Google cannot be reached at all, it says so in the log with the cause, and the person gets the plain sentence', async () => {
+    const logged: string[] = [];
+    const spy = vi.spyOn(console, 'error').mockImplementation((...a: unknown[]) => { logged.push(a.join(' ')); });
+    try {
+      const err = await transcribe(new Uint8Array([1]), 'audio/webm', { GEMINI_API_KEY: 'k-test', GEMINI_BASE_URL: 'http://127.0.0.1:65011' }).catch((e: unknown) => e);
+      expect((err as Error).message).toBe("Couldn't listen just now. Please try again, or type it.");
+    } finally { spy.mockRestore(); }
+    expect(logged.join('\n')).toMatch(/could not reach the listener \(model gemini-flash-latest\).*ECONNREFUSED/);
+    expect(logged.join('\n')).toMatch(/model gemini-2\.5-flash/);
+    expect(logged.join('\n')).not.toContain('k-test');
+  });
+
   it('refuses without a key', async () => {
     await expect(transcribe(new Uint8Array([1]), 'audio/webm', {})).rejects.toThrow(/not set up/);
   });

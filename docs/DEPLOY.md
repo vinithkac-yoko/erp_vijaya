@@ -157,3 +157,4 @@ The owner opens the web address in Chrome on his phone and chooses **Add to Home
 - A big import (hundreds of materials) takes the seconds the forms would: 650 materials about 15 seconds. The Apply button waits for it.
 - Imports can be undone for 7 days (the assistant opens the form). The log shows `[import]` lines only when something goes wrong.
 
+**If the microphone says "Couldn't listen just now".** Open Deploy Logs and search `[voice]`. `could not reach the listener … <cause>` means the server could not get to Google (the cause, like ENOTFOUND or a timeout, follows); `the listener answered 4xx/5xx (model …): <Google's words>` is Google's own reason. The server now tries a second model (`GEMINI_FALLBACK_MODEL`, default `gemini-2.5-flash`) when the first is missing, busy, slow or failing on Google's side; a refused key (401/403) is not retried, since another model would refuse it too.
