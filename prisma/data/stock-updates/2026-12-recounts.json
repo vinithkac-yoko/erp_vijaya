@@ -1,0 +1,36 @@
+{
+ "source": "STORES RACK WISE MATERIAL DETAILS 2025-2026 (new copy, 2026-12-07): the recounts on the sheets \"STOCK 19.08.26\" and \"sleeve 21.07.26\" laid over STOCK",
+ "madeOn": "2026-12-07",
+ "updates": [
+  {
+   "name": "sleeve 2.mm black",
+   "previous": 1386,
+   "qty": 1200,
+   "why": "recount on the dated sheet sleeve 21.07.26"
+  },
+  {
+   "name": "sleeve 3.mm black",
+   "previous": 1800,
+   "qty": 1900,
+   "why": "recount on the dated sheet sleeve 21.07.26"
+  },
+  {
+   "name": "sleeve 6.mm black",
+   "previous": 100,
+   "qty": 600,
+   "why": "recount on the dated sheet sleeve 21.07.26"
+  },
+  {
+   "name": "EE20/10/6 N27 AL82.5",
+   "previous": 4841,
+   "qty": 484,
+   "why": "recount on the dated sheet STOCK 19.08.26"
+  },
+  {
+   "name": "E20/10/6 N67 GAP 0.28.MM",
+   "previous": 2937,
+   "qty": 1470,
+   "why": "recount on the dated sheet STOCK 19.08.26"
+  }
+ ]
+}
