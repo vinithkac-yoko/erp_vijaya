@@ -312,3 +312,15 @@ Assumptions I made (please say if any is wrong)
 | Q7 | ❓ | Should it ask even for blanks? | When the sheet and the system **disagree**, the assistant asks, and suggests "keep the system's". When the system has a **blank** and the sheet has a value, it fills it and says so (it is not an overwrite). | You said never overwrite silently. |  |
 | Q8 | ❓ | Do you want customer POs next? | Customer PO lines, jobs and purchase orders **cannot be imported yet** (only materials, suppliers and customers, parts and their bills of materials, and opening quantities). | You listed those four. |  |
 
+## R. The new stock workbook (2026-12-07)
+
+The new copy of the rack-wise workbook was laid over the stock (see `docs/PROGRESS.md`). These are the things in it that were **not** applied, because they need the store to say.
+
+| # | Status | The question | What we did | Why | Owner says |
+|---|---|---|---|---|---|
+| R1 | ❓ | Are the three big jumps on the STOCK sheet wrong (E16/8/5 N87 AL CORE 8,488 to 76,392; E16/8/5 N87 OL CORE 33,296 to 211,296; E30 14PIN BOBBIN (H) OLD 64 to 576)? | Kept the old quantities, as you said. | The first is exactly 9 times and looks like a formula or pack-size slip. | ☐ Old are right ☐ New are right: ___ |
+| R2 | ❓ | Have the 29 core items that are on the old STOCK sheet but not the new one (for example ETD 54HP-400 OL CORE, EFD 25 HP-400 CORE, EE30 MSB3C OL CORE) been used up, moved, or just left off? | Left as they were, with their old quantity. | A sheet that leaves an item off does not say its stock is zero. | ☐ Used up (set to zero) ☐ Left off by mistake ☐ Moved: ___ |
+| R3 | ❓ | Is the rack of E16/8/5 N87 OL CORE now R-31 (it was R-19)? | Left R-19. | The sheet and the system disagree. | ☐ R-31 ☐ R-19 |
+| R4 | ❓ | On the 19.08.26 sheet, are "E42/21/15 N87 OL 831" and "EE42/21/15 N87 OL 8,736" one core (831 + 8,736 = 9,567, which is what the system has)? And is "R36/38/25 T38 COATED 91" a new material? | Neither applied; the system keeps 9,567 for the first and has nothing for the second. | One could be a spelling difference; the other is not in the list. | ☐ Same core, no change ☐ New material: unit ___ |
+| R5 | ❓ | The recounts applied from the dated sheets with big jumps: EE20/10/6 N27 AL82.5 4,841 to 484 (a tenth) and sleeve 6 mm black 100 to 600. Are they right? | Applied, as you said the dated sheets go on top. | A dropped or added zero is easy to make. | ☐ Right ☐ Wrong: it is ___ |
+

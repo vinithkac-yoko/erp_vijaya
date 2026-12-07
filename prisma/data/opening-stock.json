@@ -154,7 +154,7 @@
    "rack": "R-01",
    "shelf": "A",
    "notes": "Code on the sheet: SHB020 (also on other rows, so not used as the item code)",
-   "counted": 1386
+   "counted": 1200
   },
   {
    "name": "sleeve 3.mm black",
@@ -165,7 +165,7 @@
    "rack": "R-01",
    "shelf": "A",
    "notes": null,
-   "counted": 1800
+   "counted": 1900
   },
   {
    "name": "sleeve 10.mm black",
@@ -187,7 +187,7 @@
    "rack": "R-01",
    "shelf": "A",
    "notes": "Code on the sheet: SHB030 (also on other rows, so not used as the item code)",
-   "counted": 100
+   "counted": 600
   },
   {
    "name": "sleeve 1.mm blue",
@@ -2249,7 +2249,7 @@
    "rack": "R-09",
    "shelf": "D",
    "notes": "Sheet remark: 3rd floor",
-   "counted": 4841
+   "counted": 484
   },
   {
    "name": "EE25/13/7 N30 OL CORE",
@@ -2271,7 +2271,7 @@
    "rack": "R-09",
    "shelf": "D",
    "notes": "Sheet remark: 3rd floor. Code on the sheet: FEC033, FEE010 (also on other rows, so not used as the item code)",
-   "counted": 2937
+   "counted": 1470
   },
   {
    "name": "EE13/6/6.15 N87 138 GAP",

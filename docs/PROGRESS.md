@@ -2,6 +2,20 @@
 
 Read this at the start of every session (CLAUDE.md). Newest on top.
 
+## Stock recount (2026-12-07) — the new workbook laid over the stock
+
+Kasi sent a newer copy of the rack-wise workbook (old `.xls`, converted here) and said to update the stock with it. His answers: load it through the code; the main sheet STOCK plus the two dated sheets on top; leave the 29 items missing from STOCK as they are; keep the old quantities for the three that jumped.
+
+What the new file actually changes
+- **STOCK** against what is loaded: no new material, no unit changed, 29 core items not on it (left as they are), 3 quantities many times bigger (E16/8/5 N87 AL CORE 8,488 to 76,392; E16/8/5 N87 OL CORE 33,296 to 211,296; E30 14PIN BOBBIN (H) OLD 64 to 576: kept as they were, as he said) and one rack change (E16/8/5 N87 OL CORE R-19 to R-31: left, since it differs from the system and he has not said). So STOCK itself changes nothing.
+- **STOCK 19.08.26** (about 58 cores recounted) and **sleeve 21.07.26** (13 sleeves): **5 quantities changed**: sleeve 2 mm black 1,386 to 1,200; sleeve 3 mm black 1,800 to 1,900; sleeve 6 mm black 100 to 600; EE20/10/6 N27 AL82.5 4,841 to 484; E20/10/6 N67 GAP 0.28.MM 2,937 to 1,470. (The 6 and 10 times jumps are applied because he said the dated sheets go on top; they are listed so he can object.) The rest agree with the system.
+
+Done
+- `prisma/data/stock-updates/2026-12-recounts.json` and a once-only start-up step (`src/server/tools/stock-update.ts`, switch `STOCK_UPDATES_LOAD=off`) that lays them on the opening count through the gateway, with an audit row each, never overwriting a quantity somebody typed something else on, doing nothing while the count is with the owner or approved. The five numbers are also in `opening-stock.json`.
+- Rehearsed with Railway's start on a fresh database: stock (650), tapes (131), update (nothing to change, the numbers already new), restart a no-op; 4 tests for the step.
+
+Not applied, and why (section R of `docs/CLIENT_CONFIRMATIONS.md`): the 29 missing items, the 3 big jumps, the rack change, two names on the 19.08.26 sheet that are not in the system ("E42/21/15 N87 OL 831", which looks like the same core as EE42/21/15 N87 OL split over two lines, and "R36/38/25 T38 COATED 91").
+
 ## Milestone 16 — The owner's files: the assistant reads any sheet, document, PDF or photo and makes the changes — **built; waiting for Kasi's answers (section Q)**
 
 Kasi (2026-11-21): the client wants to update the system himself with sheets, documents and PDFs in any format and any order; it must be agentic: ask more questions, clarify, then change the database. His answers to my twelve questions: owner only; no sample files; never overwrite silently; ask each time the sheet disagrees with the system; a summary is enough; `.xlsx` only; PDFs and photos may go to the model's provider; undo for 7 days; a cost limit of ₹1,000; no Tamil; build it all.

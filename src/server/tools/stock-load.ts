@@ -13,7 +13,7 @@ import type { ToolSession } from './types';
  */
 type Data = Record<string, unknown>;
 
-async function act(who: ToolSession, tool: string, input: Data): Promise<{ ok: true; data: Data } | { ok: false; message: string }> {
+export async function act(who: ToolSession, tool: string, input: Data): Promise<{ ok: true; data: Data } | { ok: false; message: string }> {
   const form = await pendingActions.create(who, { tool, origin: 'LAUNCHER' });
   if (!form.ok) return { ok: false, message: form.message };
   const r = await runTool(who, tool, input, { confirmation: form.data.id });
